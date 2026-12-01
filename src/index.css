@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-wine font-sans text-cream antialiased; }
+::selection { background: #E9AC48; color: #30080F; }
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-wine transition duration-300 hover:bg-gold-light hover:shadow-[0_10px_30px_-8px_rgba(233,172,72,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-wine px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream transition duration-300 hover:bg-bordo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine;
+  }
+  .eyebrow {
+    @apply flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-gold;
+  }
+  .eyebrow::before, .eyebrow::after { content: ''; @apply h-px w-8 bg-gold/60; }
+  .section-title { @apply font-display text-4xl font-medium leading-tight text-cream sm:text-5xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
